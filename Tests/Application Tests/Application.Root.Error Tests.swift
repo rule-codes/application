@@ -52,12 +52,11 @@ extension `Application.Root.Error Tests` {
                 try root.register(nil)
             }
 
-            do {
+            do throws(Application.Root<Int?>.Error) {
                 try root.register(replacement)
                 Issue.record("A registered root accepted another value")
             } catch {
-                let failure: Application.Root<Int?>.Error = error
-                #expect(failure == .alreadyRegistered)
+                #expect(error == .alreadyRegistered)
             }
 
             #expect(root.isRegistered)

@@ -45,7 +45,9 @@ extension `Application.Root Tests`.`Roots register and resolve application value
         @Test func `a rejected second registration leaves the first value in place`() throws {
             var root = Application.Root<Int>.unset
             try root.register(7)
-            _ = try? root.register(8)
+            #expect(throws: Application.Root<Int>.Error.alreadyRegistered) {
+                try root.register(8)
+            }
 
             #expect(try root.resolve() == 7)
         }
